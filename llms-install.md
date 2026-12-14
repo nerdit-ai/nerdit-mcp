@@ -7,8 +7,8 @@ Nerdit is a remote MCP server with OAuth. Nothing needs to be installed locally.
 3. If the user has no machine yet, they can start a Pro box from https://app.nerdit.ai/box, or install the engine on their own machine, pinned to v0.10.2 and checked against its SHA-256, then link it:
 
 ```
-curl -fsSLo install.sh https://raw.githubusercontent.com/nerdit-ai/nerdit/v0.10.2/packaging/install.sh
-echo "45ad2eb6160383032b95ceea32eb775447df8155462066b8ec33de0288999dc0  install.sh" | shasum -a 256 -c -
-NERDIT_VERSION=0.10.2 sh install.sh        # Linux: sudo NERDIT_VERSION=0.10.2 sh install.sh
+curl -fsSLo install.sh https://raw.githubusercontent.com/nerdit-ai/nerdit/v0.10.2/packaging/install.sh \
+  && echo "45ad2eb6160383032b95ceea32eb775447df8155462066b8ec33de0288999dc0  install.sh" | shasum -a 256 -c - \
+  && NERDIT_VERSION=0.10.2 sh install.sh   # Linux: ... && sudo NERDIT_VERSION=0.10.2 sh install.sh
 ```
 4. Check the connection by calling `nerdit_list_nodes`.
