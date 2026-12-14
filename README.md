@@ -20,9 +20,9 @@ You need a free Nerdit account and either a Pro box or a machine you link (free,
 To install the engine on a machine, pinned to v0.10.2 and checked against its SHA-256:
 
 ```
-curl -fsSLo install.sh https://raw.githubusercontent.com/nerdit-ai/nerdit/v0.10.2/packaging/install.sh
-echo "45ad2eb6160383032b95ceea32eb775447df8155462066b8ec33de0288999dc0  install.sh" | shasum -a 256 -c -
-NERDIT_VERSION=0.10.2 sh install.sh        # Linux: sudo NERDIT_VERSION=0.10.2 sh install.sh
+curl -fsSLo install.sh https://raw.githubusercontent.com/nerdit-ai/nerdit/v0.10.2/packaging/install.sh \
+  && echo "45ad2eb6160383032b95ceea32eb775447df8155462066b8ec33de0288999dc0  install.sh" | shasum -a 256 -c - \
+  && NERDIT_VERSION=0.10.2 sh install.sh   # Linux: ... && sudo NERDIT_VERSION=0.10.2 sh install.sh
 ```
 
 The installer then verifies the release's signed `SHA256SUMS` before it extracts anything.
