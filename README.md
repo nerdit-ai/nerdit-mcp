@@ -16,8 +16,17 @@ In Claude Code:
 Then run `/mcp` and sign in to Nerdit. You choose which projects or machines Claude may reach,
 and you can disconnect it at any time from the Agents page at https://app.nerdit.ai.
 
-You need a free Nerdit account and a machine you link (`curl -fsSL get.nerdit.ai | sh`, free, up
-to five) or a Pro box.
+You need a free Nerdit account and either a Pro box or a machine you link (free, up to five).
+To install the engine on a machine, pinned to v0.10.2 and checked against its SHA-256:
+
+```
+curl -fsSLo install.sh https://raw.githubusercontent.com/nerdit-ai/nerdit/v0.10.2/packaging/install.sh
+echo "45ad2eb6160383032b95ceea32eb775447df8155462066b8ec33de0288999dc0  install.sh" | shasum -a 256 -c -
+NERDIT_VERSION=0.10.2 sh install.sh        # Linux: sudo NERDIT_VERSION=0.10.2 sh install.sh
+```
+
+The installer then verifies the release's signed `SHA256SUMS` before it extracts anything.
+For another version, see https://docs.nerdit.ai.
 
 ## Skills
 
@@ -44,7 +53,7 @@ the `skills` CI workflow (`.github/workflows/skills.yml`) enforces that, along w
 - **Any MCP client:** add a remote server at `https://mcp.nerdit.ai/mcp` (Streamable HTTP,
   OAuth, no API key). See [llms-install.md](llms-install.md).
 - **Local engine:** the self-hosted engine ([nerdit-ai/nerdit](https://github.com/nerdit-ai/nerdit))
-  ships a stdio server: `pip install nerdit`, then `nerdit mcp`.
+  installed above also ships a stdio server: `nerdit mcp`.
 
 This repo holds distribution files only: the plugin manifests, skills and directory metadata
 (`server.json` for the official MCP registry, `lhm.plugin.json` for LobeHub).

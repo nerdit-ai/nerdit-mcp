@@ -1,7 +1,7 @@
 {
   "name": "nerdit",
   "displayName": "Nerdit",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Build, deploy, run and share apps and AI agents with Claude (AI models, scheduled jobs, webhooks), on your own machines or a Nerdit box, with access you approve.",
   "author": { "name": "Nerdit", "email": "contact@nerdit.ai", "url": "https://nerdit.ai" },
   "homepage": "https://nerdit.ai/?utm_source=claude-plugin",
