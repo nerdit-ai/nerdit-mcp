@@ -52,8 +52,6 @@ the `skills` CI workflow (`.github/workflows/skills.yml`) enforces that, along w
 - **Cursor:** this repo is also a Cursor plugin (`.cursor-plugin/`, `mcp.json`).
 - **Any MCP client:** add a remote server at `https://mcp.nerdit.ai/mcp` (Streamable HTTP,
   OAuth, no API key). See [llms-install.md](llms-install.md).
-- **Local engine:** the self-hosted engine ([nerdit-ai/nerdit](https://github.com/nerdit-ai/nerdit))
-  installed above also ships a stdio server: `nerdit mcp`.
 
 This repo holds distribution files only: the plugin manifests, skills and directory metadata
 (`server.json` for the official MCP registry, `lhm.plugin.json` for LobeHub).
