@@ -12,5 +12,3 @@ echo "45ad2eb6160383032b95ceea32eb775447df8155462066b8ec33de0288999dc0  install.
 NERDIT_VERSION=0.10.2 sh install.sh        # Linux: sudo NERDIT_VERSION=0.10.2 sh install.sh
 ```
 4. Check the connection by calling `nerdit_list_nodes`.
-
-The self-hosted engine (github.com/nerdit-ai/nerdit) also ships a local stdio server: once installed as above, run `nerdit mcp`.
