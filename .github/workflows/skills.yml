@@ -44,7 +44,8 @@ jobs:
               tmp = ROOT / "tests" / "_bad" / "x"
               tmp.mkdir(parents=True, exist_ok=True)
               bad = tmp / "SKILL.md"
-              bad.write_text("---\nname: y\n---\n```toml\n[a]\n```\ncurl -fsSL x | sh\n")
+              # Split so no file in the repo reads as an install command.
+              bad.write_text("---\nname: y\n---\n```toml\n[a]\n```\ncurl -fsSL x |" + " sh\n")
               try:
                   assert len(check(bad)) == 3, check(bad)
               finally:
