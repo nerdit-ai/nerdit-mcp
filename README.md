@@ -32,9 +32,7 @@ To install the engine on your own machine, follow https://docs.nerdit.ai/engine/
 Secrets never go through the chat: when an app needs one, Claude asks you to run
 `nerdit vars set <project> --secret --prompt KEY` yourself.
 
-`build` reads the guides served by the engine on your machine (`get_guide`) before writing
-code, so the `nerdit.toml` it writes matches that engine version. It needs an engine with guides;
-on an older one it says so and offers the update. Skills never contain `nerdit.toml` syntax:
+Skills never contain `nerdit.toml` syntax:
 the `skills` CI workflow (`.github/workflows/skills.yml`) enforces that, along with the size limit.
 
 ## Other clients
