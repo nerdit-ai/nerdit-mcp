@@ -17,16 +17,7 @@ Then run `/mcp` and sign in to Nerdit. You choose which projects or machines Cla
 and you can disconnect it at any time from the Agents page at https://app.nerdit.ai.
 
 You need a free Nerdit account and either a Pro box or a machine you link (free, up to five).
-To install the engine on a machine, pinned to v0.10.2 and checked against its SHA-256:
-
-```
-curl -fsSLo install.sh https://raw.githubusercontent.com/nerdit-ai/nerdit/v0.10.2/packaging/install.sh \
-  && echo "45ad2eb6160383032b95ceea32eb775447df8155462066b8ec33de0288999dc0  install.sh" | shasum -a 256 -c - \
-  && NERDIT_VERSION=0.10.2 sh install.sh   # Linux: ... && sudo NERDIT_VERSION=0.10.2 sh install.sh
-```
-
-The installer then verifies the release's signed `SHA256SUMS` before it extracts anything.
-For another version, see https://docs.nerdit.ai.
+To install the engine on your own machine, follow https://docs.nerdit.ai/engine/installation.
 
 ## Skills
 

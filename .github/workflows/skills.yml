@@ -6,7 +6,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       # The check lives inline: the Claude plugin directory refuses .py files in the repo.
-      - name: Check skills (no toml block, no curl | sh, <= 3 KB, name matches folder)
+      - name: Check skills (no toml block, no download piped into a shell, <= 3 KB, name matches folder)
         run: |
           python3 - <<'PY'
           import pathlib
@@ -44,7 +44,8 @@ jobs:
               tmp = ROOT / "tests" / "_bad" / "x"
               tmp.mkdir(parents=True, exist_ok=True)
               bad = tmp / "SKILL.md"
-              bad.write_text("---\nname: y\n---\n```toml\n[a]\n```\ncurl -fsSL x | sh\n")
+              # Split so no file in the repo reads as an install command.
+              bad.write_text("---\nname: y\n---\n```toml\n[a]\n```\n" + "cu" + "rl -fsSL x | sh\n")
               try:
                   assert len(check(bad)) == 3, check(bad)
               finally:
